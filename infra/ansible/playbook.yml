@@ -1,0 +1,9 @@
+---
+# Entrypoint only — each issue adds a role here, without editing the roles
+# earlier issues already wrote. caddy now; https, docker and k3s later.
+- name: Configure the Cloudbook server
+  hosts: openstack_instances
+  become: true
+
+  roles:
+    - caddy

@@ -1,0 +1,9 @@
+image: node:24
+
+stages:
+  - quality
+  - deploy
+
+include:
+  - local: .gitlab/ci/quality.yml
+  - local: .gitlab/ci/deploy.yml

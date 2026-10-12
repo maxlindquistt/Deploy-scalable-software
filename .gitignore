@@ -1,0 +1,23 @@
+node_modules/
+.env
+*.log
+
+# Terraform — local state and student-specific variable values never ship
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfvars
+infra/terraform/crash.log
+
+# Ansible — student fills in their own floating IP
+infra/ansible/inventory.ini
+# Admin credentials for a cluster — never commit
+infra/ansible/kubeconfig
+
+# Deploy keys — in case one isn't deleted after use
+cloudbook_deploy*
+*_deploy
+*_deploy.pub
+
+# Downloaded certificates (such as the Campus root certificate)
+*.crt

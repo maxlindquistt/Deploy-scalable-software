@@ -1,0 +1,31 @@
+{
+  "name": "cloudbook",
+  "version": "0.0.0",
+  "description": "Cloudbook — example application for 2dv013's cloud native module",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "http-server public -p 8080 -c-1",
+    "lint": "eslint . --no-error-on-unmatched-pattern",
+    "lint:fix": "eslint . --fix --no-error-on-unmatched-pattern",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@gitlab.lnu.se:2dv013/templates/assignment-2-deploy-scalable-software.git"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.12.0",
+    "http-server": "^14.1.1",
+    "prettier": "^3.9.6"
+  }
+}

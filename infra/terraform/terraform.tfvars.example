@@ -1,0 +1,9 @@
+# Copy this file to terraform.tfvars (gitignored) and fill in the values
+# for your own OpenStack project — see docs/OPENSTACK.md for how to find
+# them. Never commit terraform.tfvars itself.
+
+external_network_name = "campus"
+image_name            = "Ubuntu server 26.04.1 autoupgrade"
+# At least 2 GB of RAM: "c1-r2-d10" is 1 vCPU, 2 GB, 10 GB disk.
+flavor_name           = "c1-r2-d10"
+keypair_name          = "your-keypair-name"
