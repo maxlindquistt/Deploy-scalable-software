@@ -1,0 +1,29 @@
+---
+- name: Derive this server's LNU hostname from its floating IP
+  ansible.builtin.shell: |
+    curl -s http://169.254.169.254/2009-04-04/meta-data/public-ipv4 |
+    awk -F. '{printf "cu%d%03d.camp.lnu.se", $3 % 10, $4}'
+  register: lnu_hostname_result
+  changed_when: false
+
+- name: Set the lnu_hostname fact for the rest of the play
+  ansible.builtin.set_fact:
+    lnu_hostname: "{{ lnu_hostname_result.stdout }}"
+
+- name: Download LNU's Campus Root CA certificate
+  ansible.builtin.get_url:
+    url: https://ca.camp.lnu.se/LNU_FTK_Campus_Root_CA_2025.crt
+    dest: /usr/local/share/ca-certificates/LNU_FTK_Campus_Root_CA_2025.crt
+    mode: "0644"
+  register: lnu_ca_cert
+
+- name: Trust the Campus CA
+  ansible.builtin.command: update-ca-certificates
+  when: lnu_ca_cert is changed
+
+- name: Deploy the Caddyfile (HTTPS via LNU's Campus CA)
+  ansible.builtin.template:
+    src: Caddyfile.j2
+    dest: /etc/caddy/Caddyfile
+    mode: "0644"
+  notify: Reload caddy
