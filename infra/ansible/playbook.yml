@@ -8,3 +8,4 @@
   roles:
     - caddy
     - https
+    - docker
