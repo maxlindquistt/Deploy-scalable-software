@@ -17,6 +17,6 @@
 
 - name: Let the deploy user run docker without sudo
   ansible.builtin.user:
-    name: "{{ ansible_user }}"
+    name: '{{ ansible_user }}'
     groups: docker
     append: true

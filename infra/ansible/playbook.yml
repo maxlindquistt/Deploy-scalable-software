@@ -19,5 +19,5 @@
       ansible.builtin.template:
         src: Caddyfile-proxy.j2
         dest: /etc/caddy/Caddyfile
-        mode: "0644"
+        mode: '0644'
       notify: Reload caddy
