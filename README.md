@@ -46,13 +46,14 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:8080`.
+Open `http://localhost:3000`.
 
 Run the quality tools (the same ones that run in CI on every push):
 
 ```bash
 npm run lint
 npm run format:check
+npm run test
 ```
 
 ---
