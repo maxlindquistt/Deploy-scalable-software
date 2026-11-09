@@ -21,5 +21,26 @@
       Hello, clouds! This is the start of a journey toward cloud native deployment. This is an edit.
       This is another edit.
     </p>
+
+    <form id="report-form">
+      <label>
+        Cloud
+        <select name="cloud" required>
+          <option value="cumulus">Cumulus</option>
+          <option value="cirrus">Cirrus</option>
+          <option value="stratus">Stratus</option>
+          <option value="nimbus">Nimbus</option>
+          <option value="clear sky">Clear sky</option>
+        </select>
+      </label>
+      <label>
+        Message
+        <input type="text" name="message" placeholder="Optional" />
+      </label>
+      <button type="submit">Report</button>
+    </form>
+    <p id="report-status"></p>
+
+    <script src="app.js" defer></script>
   </body>
 </html>

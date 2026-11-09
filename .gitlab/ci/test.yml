@@ -1,5 +1,9 @@
 test:
   stage: test
+  services:
+    - mongo:7
+  variables:
+    MONGODB_URI: mongodb://mongo:27017
   cache:
     key:
       files:

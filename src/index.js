@@ -1,6 +1,9 @@
 import { createApp } from './server.js'
+import { connectDb, closeDb } from './db.js'
 
 const PORT = process.env.PORT ?? 3000
+
+await connectDb()
 
 const app = createApp()
 const server = app.listen(PORT, () => {
@@ -21,7 +24,10 @@ function shutdown(signal) {
     console.warn('Forced exit after timeout')
     process.exit(1)
   }, 5000).unref()
-  server.close(() => process.exit(0))
+  server.close(async () => {
+    await closeDb()
+    process.exit(0)
+  })
 }
 
 process.on('SIGTERM', () => shutdown('SIGTERM'))

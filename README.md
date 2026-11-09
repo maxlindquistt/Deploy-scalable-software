@@ -36,12 +36,14 @@ a static page → a server → a container → databases → Kubernetes → a re
 - Git
 - Access to LNU's OpenStack cloud; from week 5 each server needs at least
   2 GB of memory
+- Docker
 
 ---
 
 ## Getting started
 
 ```bash
+docker run -d --name mongo -p 27017:27017 mongo:7
 npm install
 npm run dev
 ```
