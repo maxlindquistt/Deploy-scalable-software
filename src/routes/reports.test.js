@@ -3,72 +3,99 @@ import assert from 'node:assert'
 import { createServer } from 'node:http'
 import { createApp } from '../server.js'
 import { connectDb, closeDb } from '../db.js'
+import { connectRedis, closeRedis } from '../redis.js'
 
 before(async () => {
-    await connectDb()
+  await connectDb()
+  await connectRedis()
 })
 
 after(async () => {
-    await closeDb()
+  await closeDb()
+  await closeRedis()
 })
 
 test('POST /api/reports stores a report and echoes it back', async () => {
-    const server = createServer(createApp()).listen(0)
+  const server = createServer(createApp()).listen(0)
 
-    try {
-        const { port } = server.address()
-        const res = await fetch(`http://localhost:${port}/api/reports`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cloud: 'cumulus', message: 'Fluffy today' }),
-        })
-        const body = await res.json()
+  try {
+    const { port } = server.address()
+    const res = await fetch(`http://localhost:${port}/api/reports`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cloud: 'cumulus', message: 'Fluffy today' }),
+    })
+    const body = await res.json()
 
-        assert.strictEqual(res.status, 201)
-        assert.strictEqual(body.cloud, 'cumulus')
-        assert.ok(body._id)
-    } finally {
-        server.close()
-    }
+    assert.strictEqual(res.status, 201)
+    assert.strictEqual(body.cloud, 'cumulus')
+    assert.ok(body._id)
+  } finally {
+    server.close()
+  }
 })
 
 test('POST /api/reports rejects an unknown cloud type', async () => {
-    const server = createServer(createApp()).listen(0)
+  const server = createServer(createApp()).listen(0)
 
-    try {
-        const { port } = server.address()
-        const res = await fetch(`http://localhost:${port}/api/reports`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cloud: 'death star' }),
-        })
+  try {
+    const { port } = server.address()
+    const res = await fetch(`http://localhost:${port}/api/reports`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cloud: 'death star' }),
+    })
 
-        assert.strictEqual(res.status, 400)
-    } finally {
-        server.close()
-    }
+    assert.strictEqual(res.status, 400)
+  } finally {
+    server.close()
+  }
 })
 
 test('GET /api/reports returns stored reports, newest first', async () => {
-    const server = createServer(createApp()).listen(0)
+  const server = createServer(createApp()).listen(0)
 
-    try {
-        const { port } = server.address()
-        const marker = `test-${Date.now()}`
+  try {
+    const { port } = server.address()
+    const marker = `test-${Date.now()}`
 
-        await fetch(`http://localhost:${port}/api/reports`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cloud: 'stratus', message: marker }),
-        })
+    await fetch(`http://localhost:${port}/api/reports`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cloud: 'stratus', message: marker }),
+    })
 
-        const res = await fetch(`http://localhost:${port}/api/reports`)
-        const body = await res.json()
+    const res = await fetch(`http://localhost:${port}/api/reports`)
+    const body = await res.json()
 
-        assert.strictEqual(res.status, 200)
-        assert.ok(Array.isArray(body))
-        assert.strictEqual(body[0].message, marker)
-    } finally {
-        server.close()
-    }
+    assert.strictEqual(res.status, 200)
+    assert.ok(Array.isArray(body))
+    assert.strictEqual(body[0].message, marker)
+  } finally {
+    server.close()
+  }
+})
+
+test('GET /api/reports/count reflects reports actually stored', async () => {
+  const server = createServer(createApp()).listen(0)
+
+  try {
+    const { port } = server.address()
+    const beforeRes = await fetch(`http://localhost:${port}/api/reports/count`)
+    const before = await beforeRes.json()
+
+    await fetch(`http://localhost:${port}/api/reports`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cloud: 'nimbus' }),
+    })
+
+    const afterRes = await fetch(`http://localhost:${port}/api/reports/count`)
+    const after = await afterRes.json()
+
+    assert.strictEqual(afterRes.status, 200)
+    assert.strictEqual(after.count, before.count + 1)
+  } finally {
+    server.close()
+  }
 })

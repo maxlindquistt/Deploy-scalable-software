@@ -1,9 +1,11 @@
 import { createApp } from './server.js'
 import { connectDb, closeDb } from './db.js'
+import { connectRedis, closeRedis } from './redis.js'
 
 const PORT = process.env.PORT ?? 3000
 
 await connectDb()
+await connectRedis()
 
 const app = createApp()
 const server = app.listen(PORT, () => {
@@ -26,6 +28,7 @@ function shutdown(signal) {
   }, 5000).unref()
   server.close(async () => {
     await closeDb()
+    await closeRedis()
     process.exit(0)
   })
 }
