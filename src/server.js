@@ -1,4 +1,5 @@
 import express from 'express'
+import cookieParser from 'cookie-parser'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import router from './routes/index.js'
@@ -18,6 +19,7 @@ export function createApp() {
   })
 
   app.use(express.json())
+  app.use(cookieParser())
   app.use(express.static(join(__dirname, '..', 'public')))
   app.use(router)
 

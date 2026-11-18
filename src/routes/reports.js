@@ -1,12 +1,13 @@
 import { Router } from 'express'
 import { getDb } from '../db.js'
 import { getRedis } from '../redis.js'
+import requireAuth from '../requireAuth.js'
 
 const CLOUDS = ['cumulus', 'cirrus', 'stratus', 'nimbus', 'clear sky']
 
 const router = Router()
 
-router.post('/api/reports', async (req, res) => {
+router.post('/api/reports', requireAuth, async (req, res) => {
   const { cloud } = req.body
 
   if (!CLOUDS.includes(cloud)) {

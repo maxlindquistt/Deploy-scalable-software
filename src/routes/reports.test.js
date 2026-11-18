@@ -5,9 +5,21 @@ import { createApp } from '../server.js'
 import { connectDb, closeDb } from '../db.js'
 import { connectRedis, closeRedis } from '../redis.js'
 
+let cookie
+
 before(async () => {
   await connectDb()
   await connectRedis()
+
+  const server = createServer(createApp()).listen(0)
+  const { port } = server.address()
+  const res = await fetch(`http://localhost:${port}/api/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: process.env.SITE_PASSWORD }),
+  })
+  cookie = res.headers.get('set-cookie')
+  server.close()
 })
 
 after(async () => {
@@ -22,7 +34,7 @@ test('POST /api/reports stores a report and echoes it back', async () => {
     const { port } = server.address()
     const res = await fetch(`http://localhost:${port}/api/reports`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({ cloud: 'cumulus', message: 'Fluffy today' }),
     })
     const body = await res.json()
@@ -42,7 +54,7 @@ test('POST /api/reports rejects an unknown cloud type', async () => {
     const { port } = server.address()
     const res = await fetch(`http://localhost:${port}/api/reports`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({ cloud: 'death star' }),
     })
 
@@ -61,7 +73,7 @@ test('GET /api/reports returns stored reports, newest first', async () => {
 
     await fetch(`http://localhost:${port}/api/reports`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({ cloud: 'stratus', message: marker }),
     })
 
@@ -86,7 +98,7 @@ test('GET /api/reports/count reflects reports actually stored', async () => {
 
     await fetch(`http://localhost:${port}/api/reports`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({ cloud: 'nimbus' }),
     })
 

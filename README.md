@@ -43,6 +43,7 @@ a static page → a server → a container → databases → Kubernetes → a re
 ## Getting started
 
 ```bash
+cp .env.example .env
 docker compose up -d
 npm install
 npm run dev

@@ -1,3 +1,26 @@
+const loginForm = document.getElementById('login-form')
+const loginStatus = document.getElementById('login-status')
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault()
+
+  const data = Object.fromEntries(new FormData(loginForm))
+
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+
+  if (res.ok) {
+    loginStatus.textContent = 'Logged in!'
+    loginForm.reset()
+  } else {
+    const body = await res.json()
+    loginStatus.textContent = `Error: ${body.error}`
+  }
+})
+
 const form = document.getElementById('report-form')
 const status = document.getElementById('report-status')
 const list = document.getElementById('report-list')

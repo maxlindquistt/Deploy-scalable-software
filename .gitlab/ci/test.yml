@@ -6,6 +6,8 @@ test:
   variables:
     MONGODB_URI: mongodb://mongo:27017
     REDIS_URL: redis://redis:6379
+    SITE_PASSWORD: test-password
+    JWT_SECRET: test-jwt-secret
   cache:
     key:
       files:
