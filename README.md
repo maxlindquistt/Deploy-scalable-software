@@ -43,7 +43,7 @@ a static page → a server → a container → databases → Kubernetes → a re
 ## Getting started
 
 ```bash
-docker run -d --name mongo -p 27017:27017 mongo:7
+docker compose up -d
 npm install
 npm run dev
 ```
@@ -68,7 +68,7 @@ parentheses is the one the issue texts use when they refer to each other.
 
 **Week 1 — Repo, the CI/CD chain, one server**
 
-- #1 (1-10) getting-started — Clone, install, run locally
+- #1 (1-10) getting-starprovision-dockerted — Clone, install, run locally
 - #2 (1-20) provision-server — Provision a server with Terraform and Ansible
 - #3 (1-30) deploy-on-tag — Add a deploy stage that rsyncs to the server
   whenever you push a tag
