@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudbook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudbook
+  template:
+    metadata:
+      labels:
+        app: cloudbook
+    spec:
+      containers:
+        - name: cloudbook
+          image: cloudbook:local
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: cloudbook-config
+            - secretRef:
+                name: cloudbook-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudbook
+spec:
+  type: NodePort
+  selector:
+    app: cloudbook
+  ports:
+    - port: 3000

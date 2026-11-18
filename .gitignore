@@ -22,3 +22,6 @@ cloudbook_deploy*
 
 # Downloaded certificates (such as the Campus root certificate)
 *.crt
+
+# A downloaded kubectl binary in the repo root
+/kubectl

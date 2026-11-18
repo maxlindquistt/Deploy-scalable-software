@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudbook-config
+data:
+  MONGODB_URI: mongodb://mongo:27017
+  REDIS_URL: redis://redis:6379
