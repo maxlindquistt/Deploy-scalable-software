@@ -123,6 +123,21 @@ answer in your own words. The six reports are part of your submission. See
 
 ---
 
+## Compose or Kubernetes?
+
+Both take a file that describes what I want instead of a list of commands, run the same images,
+and let services find each other by name, so the app reaches `mongo` and `redis` the same way in
+either. What surprised me most was the data: I expected Kubernetes to be the safer one, but my
+Compose setup kept the MongoDB data through `down` and `up` thanks to the named volume, while
+deleting the MongoDB pod lost everything because my Deployment has no volume. Restarts were closer
+than I thought: with `restart: unless-stopped` Compose brings a crashed container back just like
+a Deployment does, only not onto another machine. For a small app with one database and a handful
+of users on one server I would pick Compose: one short file, one command and no cluster to run. I
+would change my mind if it had to survive a server going down, run several copies behind one
+address, or be updated without downtime.
+
+---
+
 ## Documentation
 
 [`docs/`](docs/) has reference material per tool: commands, pitfalls and
