@@ -15,7 +15,8 @@ data "openstack_compute_keypair_v2" "keypair" {
 # disk (Horizon's "Boot from image", not "...creates a new volume") —
 # see docs/OPENSTACK.md.
 resource "openstack_compute_instance_v2" "instance" {
-  name            = var.instance_name
+  count           = var.node_count
+  name            = "${var.instance_name}-${count.index + 1}"
   image_id        = data.openstack_images_image_v2.instance_image.id
   flavor_name     = var.flavor_name
   key_pair        = data.openstack_compute_keypair_v2.keypair.name
@@ -29,7 +30,8 @@ resource "openstack_compute_instance_v2" "instance" {
 }
 
 resource "openstack_networking_floatingip_v2" "floating_ip" {
-  pool = var.external_network_name
+  count = var.node_count
+  pool  = var.external_network_name
 }
 
 # openstack_compute_instance_v2's own "network[0].port" attribute isn't
@@ -37,10 +39,12 @@ resource "openstack_networking_floatingip_v2" "floating_ip" {
 # (a long-standing provider quirk), so look the port up independently by
 # the instance's ID instead.
 data "openstack_networking_port_v2" "instance_port" {
-  device_id = openstack_compute_instance_v2.instance.id
+  count     = var.node_count
+  device_id = openstack_compute_instance_v2.instance[count.index].id
 }
 
 resource "openstack_networking_floatingip_associate_v2" "floating_ip_assoc" {
-  floating_ip = openstack_networking_floatingip_v2.floating_ip.address
-  port_id     = data.openstack_networking_port_v2.instance_port.id
+  count       = var.node_count
+  floating_ip = openstack_networking_floatingip_v2.floating_ip[count.index].address
+  port_id     = data.openstack_networking_port_v2.instance_port[count.index].id
 }

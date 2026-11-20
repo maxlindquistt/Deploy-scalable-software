@@ -1,0 +1,10 @@
+---
+# The cluster playbook (week 5). playbook.yml is what configured the single
+# server in weeks 1-4 (Caddy, Docker); the cluster nodes get neither — k3s
+# brings its own container runtime and its own ingress (Traefik).
+- name: Install the k3s server
+  hosts: k3s_server
+  become: true
+
+  roles:
+    - k3s_server
