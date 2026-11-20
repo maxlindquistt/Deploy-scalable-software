@@ -19,15 +19,15 @@
 - name: Fetch the kubeconfig to your computer
   ansible.builtin.fetch:
     src: /etc/rancher/k3s/k3s.yaml
-    dest: "{{ playbook_dir }}/kubeconfig"
+    dest: '{{ playbook_dir }}/kubeconfig'
     flat: true
 
 # k3s writes the file for use on the server itself, where the API is at
 # 127.0.0.1. From your computer it is at the server's floating IP.
 - name: Point the kubeconfig at the floating IP
   ansible.builtin.replace:
-    path: "{{ playbook_dir }}/kubeconfig"
+    path: '{{ playbook_dir }}/kubeconfig'
     regexp: 'https://127\.0\.0\.1:6443'
-    replace: "https://{{ inventory_hostname }}:6443"
+    replace: 'https://{{ inventory_hostname }}:6443'
   delegate_to: localhost
   become: false
