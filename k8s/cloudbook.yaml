@@ -12,9 +12,11 @@ spec:
       labels:
         app: cloudbook
     spec:
+      imagePullSecrets:
+        - name: gitlab-registry
       containers:
         - name: cloudbook
-          image: cloudbook:local
+          image: gitlab.lnu.se:5050/2dv013/student/ml227cu/assignment-2-deploy-scalable-software:v5.0.1
           ports:
             - containerPort: 3000
           envFrom:
@@ -28,7 +30,6 @@ kind: Service
 metadata:
   name: cloudbook
 spec:
-  type: NodePort
   selector:
     app: cloudbook
   ports:
