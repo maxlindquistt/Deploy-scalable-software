@@ -16,7 +16,7 @@ spec:
         - name: gitlab-registry
       containers:
         - name: cloudbook
-          image: gitlab.lnu.se:5050/2dv013/student/ml227cu/assignment-2-deploy-scalable-software:v5.0.1
+          image: gitlab.lnu.se:5050/2dv013/student/ml227cu/assignment-2-deploy-scalable-software:v5.0.2
           ports:
             - containerPort: 3000
           envFrom:

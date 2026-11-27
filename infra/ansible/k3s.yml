@@ -8,3 +8,10 @@
 
   roles:
     - k3s_server
+
+- name: Join the agents to the cluster
+  hosts: k3s_agents
+  become: true
+
+  roles:
+    - k3s_agent
