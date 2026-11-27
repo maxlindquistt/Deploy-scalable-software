@@ -28,7 +28,7 @@ spec:
       containers:
         - name: redis
           image: redis:8
-          args: ["redis-server", "--appendonly", "yes"] # 4
+          args: ['redis-server', '--appendonly', 'yes'] # 4
           ports:
             - containerPort: 6379
           volumeMounts: # 2
