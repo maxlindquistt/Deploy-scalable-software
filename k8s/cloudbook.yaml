@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: cloudbook
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: cloudbook
@@ -19,6 +19,17 @@ spec:
           image: gitlab.lnu.se:5050/2dv013/student/ml227cu/assignment-2-deploy-scalable-software:v5.0.2
           ports:
             - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
           envFrom:
             - configMapRef:
                 name: cloudbook-config
