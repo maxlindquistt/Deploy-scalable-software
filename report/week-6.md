@@ -60,7 +60,7 @@ ingress.networking.k8s.io/cloudbook   traefik   cu2060.camp.lnu.se   10.20.0.156
 NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
 persistentvolumeclaim/mongo-data   Bound    pvc-9aafd661-9a5f-4a82-b544-38ff9339fc21   1Gi        RWO            local-path     <unset>                 5d1h
 persistentvolumeclaim/redis-data   Bound    pvc-ee30a4d6-ff9a-4220-9190-a2c01759725e   1Gi        RWO            local-path     <unset>                 5d1h
-deployment.apps/cloudbook 
+deployment.apps/cloudbook
 REVISION  CHANGE-CAUSE
 2         <none>
 3         <none>
