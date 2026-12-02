@@ -19,3 +19,12 @@ spec:
       - name: campus-ca
         mountPath: /campus-ca
         type: configMap
+    # New part starts here
+    ports:
+      web:
+        http:
+          redirections:
+            entryPoint:
+              to: websecure
+              scheme: https
+              permanent: true
