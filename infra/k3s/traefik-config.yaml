@@ -1,0 +1,21 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    certificatesResolvers:
+      campus:
+        acme:
+          caServer: https://ca.camp.lnu.se:9000/acme/acme/directory
+          storage: /data/acme.json
+          httpChallenge:
+            entryPoint: web
+    env:
+      - name: LEGO_CA_CERTIFICATES
+        value: /campus-ca/ca.crt
+    volumes:
+      - name: campus-ca
+        mountPath: /campus-ca
+        type: configMap

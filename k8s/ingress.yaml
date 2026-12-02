@@ -2,9 +2,13 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: cloudbook
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls.certresolver: campus
 spec:
   rules:
-    - http:
+    - host: cu2060.camp.lnu.se
+      http:
         paths:
           - path: /
             pathType: Prefix
