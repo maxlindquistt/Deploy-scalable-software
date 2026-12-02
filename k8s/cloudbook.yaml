@@ -27,7 +27,7 @@ spec:
           lifecycle:
             preStop:
               exec:
-                command: ["sleep", "10"]
+                command: ['sleep', '10']
           livenessProbe:
             httpGet:
               path: /health
