@@ -21,13 +21,13 @@ spec:
             - containerPort: 3000
           readinessProbe:
             httpGet:
-              path: /health
+              path: /healthy
               port: 3000
             periodSeconds: 5
           lifecycle:
             preStop:
               exec:
-                command: ['sleep', '10']
+                command: ["sleep", "10"]
           livenessProbe:
             httpGet:
               path: /health
