@@ -1,0 +1,19 @@
+test:
+  stage: test
+  services:
+    - mongo:7
+    - redis:8
+  variables:
+    MONGODB_URI: mongodb://mongo:27017
+    REDIS_URL: redis://redis:6379
+    SITE_PASSWORD: test-password
+    JWT_SECRET: test-jwt-secret
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+  script:
+    - npm ci
+    - npm test

@@ -1,0 +1,50 @@
+apiVersion: v1 # 1: the claim, the whole block down to the ---
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+spec:
+  replicas: 1
+  strategy: # 3
+    type: Recreate # 3
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:8
+          args: ['redis-server', '--appendonly', 'yes'] # 4
+          ports:
+            - containerPort: 6379
+          volumeMounts: # 2
+            - name: data # 2
+              mountPath: /data # 2
+      volumes: # 2
+        - name: data # 2
+          persistentVolumeClaim: # 2
+            claimName: redis-data # 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  selector:
+    app: redis
+  ports:
+    - port: 6379

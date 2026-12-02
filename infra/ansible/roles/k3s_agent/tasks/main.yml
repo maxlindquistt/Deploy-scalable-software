@@ -1,0 +1,27 @@
+---
+# The server's join token is a secret only root can read, and the agents
+# must reach the server over OpenStack's private network, so look both up
+# on the server (once for the whole play).
+- name: Read the join token from the server
+  ansible.builtin.slurp:
+    src: /var/lib/rancher/k3s/server/node-token
+  register: k3s_node_token
+  delegate_to: '{{ groups["k3s_server"][0] }}'
+  run_once: true
+  no_log: true
+
+- name: Find the server's private address
+  ansible.builtin.setup:
+    gather_subset: network
+  delegate_to: '{{ groups["k3s_server"][0] }}'
+  delegate_facts: true
+  run_once: true
+
+- name: Install k3s as an agent
+  ansible.builtin.shell: >
+    curl -sfL https://get.k3s.io |
+    K3S_URL=https://{{ hostvars[groups["k3s_server"][0]].ansible_default_ipv4.address }}:6443
+    K3S_TOKEN={{ k3s_node_token.content | b64decode | trim }} sh -
+  args:
+    creates: /usr/local/bin/k3s
+  no_log: true

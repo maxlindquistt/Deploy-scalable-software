@@ -2,8 +2,12 @@ image: node:24
 
 stages:
   - quality
+  - test
+  - build
   - deploy
 
 include:
   - local: .gitlab/ci/quality.yml
+  - local: .gitlab/ci/test.yml
+  - local: .gitlab/ci/build.yml
   - local: .gitlab/ci/deploy.yml

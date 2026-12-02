@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudbook
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cloudbook
+  template:
+    metadata:
+      labels:
+        app: cloudbook
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: cloudbook
+          image: gitlab.lnu.se:5050/2dv013/student/ml227cu/assignment-2-deploy-scalable-software:v5.0.2
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ['sleep', '10']
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          envFrom:
+            - configMapRef:
+                name: cloudbook-config
+            - secretRef:
+                name: cloudbook-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudbook
+spec:
+  selector:
+    app: cloudbook
+  ports:
+    - port: 3000
