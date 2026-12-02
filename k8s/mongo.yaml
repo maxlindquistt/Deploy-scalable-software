@@ -25,6 +25,9 @@ spec:
       labels:
         app: mongo
     spec:
+      securityContext: # start as the image's mongodb user (999), so the entrypoint skips gosu
+        runAsUser: 999
+        runAsGroup: 999
       containers:
         - name: mongo
           image: mongo:7
