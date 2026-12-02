@@ -1,60 +1,64 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cloudbook</title>
-    <style>
-      body {
-        font-family: system-ui, sans-serif;
-        max-width: 40rem;
-        margin: 4rem auto;
-        padding: 0 1rem;
-        color: #1e1e2e;
-      }
-    </style>
-  </head>
 
-  <body>
-    <h1>☁️ Cloudbook</h1>
-    <p>
-      Hello, clouds! This is the start of a journey toward cloud native deployment. This is an edit.
-      This is another edit.
-    </p>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudbook</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 40rem;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      color: #1e1e2e;
+    }
+  </style>
+</head>
 
-    <form id="login-form">
-      <label>
-        Password
-        <input type="password" name="password" required />
-      </label>
-      <button type="submit">Log in</button>
-    </form>
-    <p id="login-status"></p>
+<body>
+  <h1>☁️ Cloudbook</h1>
+  <p>
+    Hello, clouds! This is the start of a journey toward cloud native deployment. This is an edit.
+    This is another edit.
+  </p>
 
-    <form id="report-form">
-      <label>
-        Cloud
-        <select name="cloud" required>
-          <option value="cumulus">Cumulus</option>
-          <option value="cirrus">Cirrus</option>
-          <option value="stratus">Stratus</option>
-          <option value="nimbus">Nimbus</option>
-          <option value="clear sky">Clear sky</option>
-        </select>
-      </label>
-      <label>
-        Message
-        <input type="text" name="message" placeholder="Optional" />
-      </label>
-      <button type="submit">Report</button>
-    </form>
-    <p id="report-status"></p>
+  <form id="login-form">
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+    <button type="submit">Log in</button>
+  </form>
+  <p id="login-status"></p>
 
-    <ul id="report-list"></ul>
-    <p id="report-count"></p>
+  <form id="report-form">
+    <label>
+      Cloud
+      <select name="cloud" required>
+        <option value="cumulus">Cumulus</option>
+        <option value="cirrus">Cirrus</option>
+        <option value="stratus">Stratus</option>
+        <option value="nimbus">Nimbus</option>
+        <option value="clear sky">Clear sky</option>
+      </select>
+    </label>
+    <label>
+      Message
+      <input type="text" name="message" placeholder="Optional" />
+    </label>
+    <button type="submit">Report</button>
+  </form>
+  <p id="report-status"></p>
 
-    <p>visible changes</p>
+  <ul id="report-list"></ul>
+  <p id="report-count"></p>
 
-    <script src="app.js" defer></script>
-  </body>
+  <p>visible changes</p>
+
+  <p>More visible changes</p>
+
+  <script src="app.js" defer></script>
+</body>
+
 </html>
