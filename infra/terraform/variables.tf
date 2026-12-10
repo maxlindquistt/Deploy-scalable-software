@@ -62,3 +62,9 @@ variable "allow_cidr" {
   type        = string
   default     = "0.0.0.0/0"
 }
+
+variable "node_count" {
+  description = "Number of nodes in the cluster: the first is the k3s server, any others are agents"
+  type        = number
+  default     = 1
+}

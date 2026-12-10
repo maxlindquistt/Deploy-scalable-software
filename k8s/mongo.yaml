@@ -1,0 +1,52 @@
+apiVersion: v1 # 1: the claim, the whole block down to the ---
+kind: PersistentVolumeClaim
+metadata:
+  name: mongo-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo
+spec:
+  replicas: 1
+  strategy: # 3
+    type: Recreate # 3
+  selector:
+    matchLabels:
+      app: mongo
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      securityContext: # start as the image's mongodb user (999), so the entrypoint skips gosu
+        runAsUser: 999
+        runAsGroup: 999
+      containers:
+        - name: mongo
+          image: mongo:7
+          ports:
+            - containerPort: 27017
+          volumeMounts: # 2
+            - name: data # 2
+              mountPath: /data/db # 2
+      volumes: # 2
+        - name: data # 2
+          persistentVolumeClaim: # 2
+            claimName: mongo-data # 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo
+spec:
+  selector:
+    app: mongo
+  ports:
+    - port: 27017

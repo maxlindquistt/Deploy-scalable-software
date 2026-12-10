@@ -1,9 +1,23 @@
 ---
 # Entrypoint only — each issue adds a role here, without editing the roles
-# earlier issues already wrote. caddy now; https, docker and k3s later.
+# earlier issues already wrote. caddy (1-20), https (1-40), docker (2-30),
+# k3s later. The post_tasks block below is deploy-container (2-40)
+# repointing Caddy at the containerized app instead of the static site —
+# added here rather than inside the caddy/https roles themselves so
+# neither role's own tasks ever need editing.
 - name: Configure the Cloudbook server
   hosts: openstack_instances
   become: true
 
   roles:
     - caddy
+    - https
+    - docker
+
+  post_tasks:
+    - name: Point Caddy at the containerized app instead of the static site
+      ansible.builtin.template:
+        src: Caddyfile-proxy.j2
+        dest: /etc/caddy/Caddyfile
+        mode: '0644'
+      notify: Reload caddy

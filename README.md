@@ -36,23 +36,27 @@ a static page → a server → a container → databases → Kubernetes → a re
 - Git
 - Access to LNU's OpenStack cloud; from week 5 each server needs at least
   2 GB of memory
+- Docker
 
 ---
 
 ## Getting started
 
 ```bash
+cp .env.example .env
+docker compose up -d
 npm install
 npm run dev
 ```
 
-Open `http://localhost:8080`.
+Open `http://localhost:3000`.
 
 Run the quality tools (the same ones that run in CI on every push):
 
 ```bash
 npm run lint
 npm run format:check
+npm run test
 ```
 
 ---
@@ -65,7 +69,7 @@ parentheses is the one the issue texts use when they refer to each other.
 
 **Week 1 — Repo, the CI/CD chain, one server**
 
-- #1 (1-10) getting-started — Clone, install, run locally
+- #1 (1-10) getting-starprovision-dockerted — Clone, install, run locally
 - #2 (1-20) provision-server — Provision a server with Terraform and Ansible
 - #3 (1-30) deploy-on-tag — Add a deploy stage that rsyncs to the server
   whenever you push a tag
@@ -116,6 +120,21 @@ At the end of each week you fill in a short report,
 what you did, what you learned, notes to remember, and a few questions to
 answer in your own words. The six reports are part of your submission. See
 [`report/README.md`](report/README.md).
+
+---
+
+## Compose or Kubernetes?
+
+Both take a file that describes what I want instead of a list of commands, run the same images,
+and let services find each other by name, so the app reaches `mongo` and `redis` the same way in
+either. What surprised me most was the data: I expected Kubernetes to be the safer one, but my
+Compose setup kept the MongoDB data through `down` and `up` thanks to the named volume, while
+deleting the MongoDB pod lost everything because my Deployment has no volume. Restarts were closer
+than I thought: with `restart: unless-stopped` Compose brings a crashed container back just like
+a Deployment does, only not onto another machine. For a small app with one database and a handful
+of users on one server I would pick Compose: one short file, one command and no cluster to run. I
+would change my mind if it had to survive a server going down, run several copies behind one
+address, or be updated without downtime.
 
 ---
 

@@ -1,0 +1,33 @@
+---
+- name: Install k3s as a server
+  ansible.builtin.shell: >
+    curl -sfL https://get.k3s.io |
+    INSTALL_K3S_EXEC="server --tls-san {{ inventory_hostname }}" sh -
+  args:
+    # Skip when k3s is already installed, so re-running the playbook
+    # changes nothing.
+    creates: /usr/local/bin/k3s
+
+- name: Wait until the Kubernetes API answers
+  ansible.builtin.command: k3s kubectl get nodes
+  register: k3s_nodes
+  until: k3s_nodes.rc == 0
+  retries: 20
+  delay: 5
+  changed_when: false
+
+- name: Fetch the kubeconfig to your computer
+  ansible.builtin.fetch:
+    src: /etc/rancher/k3s/k3s.yaml
+    dest: '{{ playbook_dir }}/kubeconfig'
+    flat: true
+
+# k3s writes the file for use on the server itself, where the API is at
+# 127.0.0.1. From your computer it is at the server's floating IP.
+- name: Point the kubeconfig at the floating IP
+  ansible.builtin.replace:
+    path: '{{ playbook_dir }}/kubeconfig'
+    regexp: 'https://127\.0\.0\.1:6443'
+    replace: 'https://{{ inventory_hostname }}:6443'
+  delegate_to: localhost
+  become: false

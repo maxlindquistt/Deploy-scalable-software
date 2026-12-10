@@ -7,6 +7,7 @@ infra/terraform/.terraform/
 infra/terraform/*.tfstate
 infra/terraform/*.tfstate.*
 infra/terraform/*.tfvars
+infra/terraform/.terraform.lock.hcl
 infra/terraform/crash.log
 
 # Ansible — student fills in their own floating IP
@@ -21,3 +22,6 @@ cloudbook_deploy*
 
 # Downloaded certificates (such as the Campus root certificate)
 *.crt
+
+# A downloaded kubectl binary in the repo root
+/kubectl
